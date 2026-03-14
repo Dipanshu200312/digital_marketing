@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiSpark · digital growth architects</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #fefcf9;
+      color: #1d2c3a;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ----- global styles ----- */
+    section {
+      padding: 5rem 7%;
+    }
+
+    .section-sub {
+      color: #e07c1f;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #152f3f;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title span {
+      color: #dc7a1a;
+    }
+
+    /* ----- refined header (transparent, crisp) ----- */
+    .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.2rem 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 200, 120, 0.25);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(140deg, #ffffff, #ffde9e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.8rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      transition: 0.25s;
+      padding-bottom: 6px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #f8bc4a;
+      color: #ffdcaa;
+    }
+
+    /* ----- HERO — pixel perfect, extra swagger ----- */
+    .hero {
+      background: 
+        linear-gradient(105deg, rgba(0, 18, 32, 0.85) 0%, rgba(80, 35, 0, 0.65) 100%),
+        url('https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      padding: 7.5rem 7% 4.5rem;
+      color: white;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, #ffb34720, transparent 40%),
+                  radial-gradient(circle at 90% 70%, #ffd96630, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffe18a, #ffb336);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 0.9rem;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(255, 214, 151, 0.28);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 1.15rem;
+      text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero-title .big-impact {
+      display: block;
+      font-size: 3.2rem;
+      background: linear-gradient(145deg, #ffdcaa, #fcb13b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 0.45rem;
+    }
+
+    .hero-description {
+      font-size: 1.12rem;
+      margin-bottom: 2rem;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+      color: #f9ead1;
+    }
+
+    .hero-description i {
+      color: #ffb13b;
+      font-size: 1.35rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #ff8a1a;
+      color: #0f202d;
+      font-weight: 800;
+      padding: 1rem 2.4rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-size: 1.05rem;
+      box-shadow: 0 18px 35px #ff8a1a70, 0 6px 12px rgba(0,0,0,0.3);
+      transition: all 0.25s;
+      border: 2px solid #ffd991;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-primary:hover {
+      background: #ffa23b;
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 28px 40px #f8841e90;
+    }
+
+    /* ----- section 2 about (balanced) ----- */
+    .about-grid {
+      display: flex;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-left {
+      flex: 1.1;
+    }
+
+    .about-left img {
+      width: 100%;
+      border-radius: 40px;
+      box-shadow: 0 30px 45px -10px #b45f1a70;
+      transition: 0.4s;
+    }
+
+    .about-left img:hover {
+      transform: scale(1.01);
+    }
+
+    .about-right {
+      flex: 1;
+    }
+
+    .about-right h3 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: #153c4d;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .about-right p {
+      font-size: 1.18rem;
+      color: #2f495b;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* ----- section 3 cards (premium padding & hover) ----- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2.8rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 18px 35px rgba(236, 145, 25, 0.08);
+      transition: 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      border: 1px solid #ffeacb;
+    }
+
+    .service-card:hover {
+      transform: translateY(-18px);
+      background: #fffcf5;
+      border-color: #ffaa3a;
+      box-shadow: 0 30px 45px #f7b35135;
+    }
+
+    .card-num {
+      font-size: 3.3rem;
+      font-weight: 800;
+      color: #ffe28f;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #1d3b4b;
+    }
+
+    .service-card p {
+      color: #2b5066;
+      font-size: 1.05rem;
+    }
+
+    /* ----- section 4 work together (clean card) ----- */
+    .work-grid {
+      display: flex;
+      gap: 5rem;
+      align-items: center;
+      background: #fcf7f0;
+      border-radius: 70px;
+      padding: 3.8rem 4rem;
+    }
+
+    .big-light {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ea861a;
+      display: block;
+    }
+
+    .work-left p {
+      font-size: 1.18rem;
+      color: #254e62;
+      margin: 2rem 0;
+    }
+
+    .work-right img {
+      width: 100%;
+      border-radius: 50px;
+      box-shadow: -20px 25px 35px rgba(0,0,0,0.1);
+    }
+
+    /* ----- section 5 stats (luxury) ----- */
+    .stats-grid {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      background: linear-gradient(125deg, #1a3f51, #10313f);
+      border-radius: 90px;
+      padding: 4rem 2.5rem;
+      color: white;
+      gap: 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #ffc56e;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #fff1da;
+    }
+
+    /* ----- section 6 testimonials (elegant) ----- */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .testi-card {
+      background: #ffffff;
+      padding: 2.8rem 2.2rem;
+      border-radius: 45px;
+      border-bottom: 6px solid #f8a635;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+    }
+
+    .testi-card i {
+      color: #f2a13d;
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .testi-card p {
+      font-size: 1.15rem;
+      font-style: italic;
+      margin-bottom: 1.8rem;
+      color: #1a3a48;
+    }
+
+    .testi-author {
+      font-weight: 700;
+      color: #1d2c3a;
+      font-size: 1.2rem;
+    }
+
+    /* ----- section 7 pricing (crisp) ----- */
+    .pricing-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .price-card {
+      background: white;
+      border-radius: 50px;
+      padding: 3rem 2.2rem;
+      flex: 1 1 300px;
+      max-width: 360px;
+      box-shadow: 0 25px 45px rgba(197, 115, 10, 0.07);
+      transition: 0.3s;
+      border: 1px solid #fadcb3;
+      position: relative;
+    }
+
+    .price-card:hover {
+      transform: scale(1.02);
+      border-color: #f5a73b;
+    }
+
+    .best-choice {
+      border: 4px solid #f8b042;
+      background: #fffbf2;
+    }
+
+    .badge {
+      position: absolute;
+      top: -15px;
+      right: 25px;
+      background: #f39c1e;
+      color: #0f202d;
+      font-weight: 800;
+      padding: 0.4rem 2rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .price-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+
+    .price-amount {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #c15800;
+      margin: 1.5rem 0;
+    }
+
+    .price-features {
+      list-style: none;
+      margin: 2rem 0;
+    }
+
+    .price-features li {
+      padding: 0.6rem 0;
+      border-bottom: 1px dashed #e7cba5;
+      font-size: 1.05rem;
+    }
+
+    .price-features i {
+      color: #ec861b;
+      margin-right: 10px;
+    }
+
+    .price-btn {
+      background: #163947;
+      color: white;
+      width: 100%;
+      border: none;
+      padding: 1.1rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .price-btn:hover {
+      background: #d77b1e;
+    }
+
+    /* ----- section 8 form (sleek) ----- */
+    .form-section {
+      background: linear-gradient(125deg, #12333f, #1f485a);
+    }
+
+    .form-grid {
+      display: flex;
+      gap: 4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .form-info {
+      flex: 1;
+      color: white;
+    }
+
+    .form-info h3 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .form-info p {
+      font-size: 1.2rem;
+      margin: 1.5rem 0;
+      opacity: 0.9;
+    }
+
+    .contact-form {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      padding: 2.8rem;
+      border-radius: 60px;
+      border: 1px solid #ffb765;
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 1.2rem 1.8rem;
+      background: rgba(255,255,245,0.15);
+      border: 1px solid #f7bd6e;
+      border-radius: 60px;
+      color: white;
+      font-size: 1rem;
+    }
+
+    .input-group textarea {
+      border-radius: 35px;
+      resize: vertical;
+    }
+
+    .input-group input::placeholder,
+    .input-group textarea::placeholder {
+      color: #e0d6c6;
+    }
+
+    .submit-btn {
+      background: #ff9f2f;
+      color: #10232e;
+      font-weight: 800;
+      padding: 1.3rem;
+      width: 100%;
+      border: none;
+      border-radius: 60px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      background: #feb451;
+    }
+
+    /* footer */
+    footer {
+      background: linear-gradient(135deg, #081923, #102c3a);
+      padding: 2.8rem 7%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.2rem 2rem;
+      color: #c8d3da;
+      border-top: 1px solid rgba(255, 196, 104, 0.18);
+    }
+
+    .footer-copy {
+      font-size: 0.98rem;
+      color: #aebdc7;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #ffd08b;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* responsiveness */
+    @media (max-width: 1000px) {
+      .hero-title { font-size: 3.2rem; }
+      .hero-title .big-impact { font-size: 2.6rem; }
+      .about-grid, .work-grid, .form-grid { flex-direction: column; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; } /* fallback */
+      footer { text-align: center; justify-content: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER crisp transparent -->
+  <header class="header">
+    <div class="logo">⚡ DigiSpark</div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Work</a>
+      <a href="#">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO — powerful, balanced padding -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-sub"><i class="fas fa-bolt"></i> Digital growth partner in Delhi</span>
+      <h1 class="hero-title">
+        Digital marketing that
+        <span class="big-impact">brings more leads and sales.</span>
+      </h1>
+      <div class="hero-description">
+       
+        <span>Simple, performance-focused campaigns for businesses across Delhi NCR.</span>
+      </div>
+      <div class="cta-group">
+        <a href="#" class="btn-primary"><i class="fas fa-chart-line"></i> Get Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 About + left image (perfect spacing) -->
+  <section>
+    <div class="about-grid">
+      <div class="about-left">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="team collaboration">
+      </div>
+      <div class="about-right">
+        <div class="section-sub">ABOUT COMPANY</div>
+        <h3>We don't just market,<br> we multiply your revenue.</h3>
+        <p>With a blend of data-driven creativity and local market expertise, we've helped 400+ brands in Delhi/NCR dominate their niche. From website design that converts to aggressive ad campaigns, our team ensures your business gets the spotlight it deserves.</p>
+        <a href="#" class="btn-primary" style="background: transparent; color: #1f3e52; border:2px solid #f4b740; box-shadow: none; padding: 0.9rem 2.2rem;">MEET THE TEAM</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 CARDS - OUR BEST SERVICE (generous padding) -->
+  <section style="background: #fdf9f4;">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <h2 class="section-title">WHAT SERVICES <span>WE’RE OFFERING</span></h2>
+      <span class="section-sub">6 core strengths</span>
+    </div>
+    <div class="card-grid">
+      <div class="service-card"><div class="card-num">01</div><h3>Creative Website Designs</h3><p>Stunning, innovative website designs to make your online presence stand out.</p></div>
+      <div class="service-card"><div class="card-num">02</div><h3>Website Development</h3><p>Discover your online potential with expert website development.</p></div>
+      <div class="service-card"><div class="card-num">03</div><h3>Digital Marketing Service</h3><p>Boost your brand's online presence with our best digital marketing services in Delhi.</p></div>
+      <div class="service-card"><div class="card-num">04</div><h3>Wordpress Website</h3><p>Create your dream website effortlessly with our expertly designed WordPress sites.</p></div>
+      <div class="service-card"><div class="card-num">05</div><h3>Mobile App Development</h3><p>Transform your ideas into powerful mobile apps with our expert app development.</p></div>
+      <div class="service-card"><div class="card-num">06</div><h3>Google & Facebook Ads</h3><p>Maximise reach and ROI with targeted Google and Facebook ads services.</p></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 WORK TOGETHER + right image (balanced) -->
+  <section>
+    <div class="work-grid">
+      <div class="work-left">
+        <span class="section-sub">WORK TOGETHER</span>
+        <h2 style="font-size: 3rem; line-height: 1.2;">WORKS PROCESS WITH <span class="big-light">TEAM LEADERS</span></h2>
+        <p>There are many variations of passages of Lorem Ipsum available, the majority have suffered alteration in some form, by injected humour, randomised words which don't look even slightly believable. It uses a dictionary of over 200 Latin words, combined with</p>
+        <a href="#" class="btn-primary" style="padding: 0.9rem 2.2rem;">See our process</a>
+      </div>
+      <div class="work-right">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="team leaders">
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 stats (clean spacious) -->
+  <section style="padding-top: 2rem;">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-number">400+</div><div class="stat-label">HAPPY CUSTOMERS</div></div>
+      <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Experience</div></div>
+      <div class="stat-item"><div class="stat-number">1200+</div><div class="stat-label">PROJECT COMPLETED</div></div>
+      <div class="stat-item"><div class="stat-number">12+</div><div class="stat-label">Work in City</div></div>
+    </div>
+  </section>
+
+  <!-- Section 6 Testimonials (elegant padding) -->
+  <section>
+    <div class="section-sub" style="text-align: center;">TESTIMONIALS</div>
+    <h2 style="text-align: center; font-size: 3rem; margin-bottom: 2rem;">What clients say</h2>
+    <div class="testimonial-grid">
+      <div class="testi-card"><i class="fas fa-quote-right"></i><p>DigiSpark's Google Ads campaign gave us 3x ROI in 2 months. They are the best in Delhi NCR!</p><div class="testi-author">— Vikram Seth, real estate</div></div>
+      <div class="testi-card"><i class="fas fa-quote-right"></i><p>Our website looks stunning and loads fast. The team understood our brand perfectly.</p><div class="testi-author">— Neha Rawat, fashion label</div></div>
+      <div class="testi-card"><i class="fas fa-quote-right"></i><p>FB Ads + creative = sales on autopilot. Thank you DigiSpark for the tremendous support.</p><div class="testi-author">— Rohit Mehra, eCom store</div></div>
+    </div>
+  </section>
+
+  <!-- Section 7 Pricing (luxe spacing) -->
+  <section style="background: #f9f6f1;">
+    <div style="text-align: center;">
+      <span class="section-sub">Pricing Plans</span>
+      <h2 class="section-title">We Made The Plans For You.</h2>
+    </div>
+    <div class="pricing-cards">
+      <!-- Basic -->
+      <div class="price-card">
+        <div class="price-title">Website</div>
+        <div style="font-weight:600;">Digital Marketing Basic</div>
+        <div class="price-amount">₹5,490</div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> Static Website</li>
+          <li><i class="fas fa-check"></i> HTML5 & CSS3</li>
+          <li><i class="fas fa-check"></i> About 5 to 7 Pages</li>
+          <li><i class="fas fa-check"></i> Unlimited Support</li>
+        </ul>
+        <button class="price-btn">Choose Plan</button>
+      </div>
+      <!-- Standard - best choice -->
+      <div class="price-card best-choice">
+        <div class="badge">best choice</div>
+        <div class="price-title">standard</div>
+        <div class="price-amount">₹7,990</div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> Dynamic Website</li>
+          <li><i class="fas fa-check"></i> HTML5, PHP & CSS3</li>
+          <li><i class="fas fa-check"></i> 8 to 15 Pages</li>
+          <li><i class="fas fa-check"></i> Unlimited Support</li>
+        </ul>
+        <button class="price-btn">Choose Plan</button>
+      </div>
+      <!-- Ecommerce -->
+      <div class="price-card">
+        <div class="price-title">Ecommerce</div>
+        <div class="price-amount">₹24,990</div>
+        <ul class="price-features">
+          <li><i class="fas fa-check"></i> Dynamic Ecommerce Website</li>
+          <li><i class="fas fa-check"></i> Laravel / PHP Backend</li>
+          <li><i class="fas fa-check"></i> Product Management System</li>
+          <li><i class="fas fa-check"></i> Shopping Cart & Checkout</li>
+          <li><i class="fas fa-check"></i> Payment Gateway Integration</li>
+          <li><i class="fas fa-check"></i> Order & Inventory Management</li>
+          <li><i class="fas fa-check"></i> Customer Login & Panel</li>
+        </ul>
+        <button class="price-btn">Choose Plan</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 8 Add form (balanced) -->
+  <section class="form-section">
+    <div class="form-grid">
+      <div class="form-info">
+        <h3>Let's talk about your project</h3>
+        <p>We respond within 24 hours to set up a free consultation.</p>
+        <div style="font-size: 2rem; color: #ffc56e;"><i class="fas fa-phone-alt"></i> +91 987 654 3210</div>
+      </div>
+      <div class="contact-form">
+        <div class="input-group"><input type="text" placeholder="Your name"></div>
+        <div class="input-group"><input type="email" placeholder="Email address"></div>
+        <div class="input-group"><input type="text" placeholder="Phone"></div>
+        <div class="input-group"><textarea rows="3" placeholder="Tell us about your requirements"></textarea></div>
+        <button class="submit-btn"><i class="fas fa-paper-plane"></i> Send message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo" style="background: none; -webkit-text-fill-color: white; color: white;">DigiSpark</div>
+    <div>© 2025 — Best digital marketing company in Delhi</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Services</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+</body>
+</html>
